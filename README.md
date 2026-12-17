@@ -19,15 +19,6 @@ npm install
 npm start            # http://localhost:3000
 ```
 
-| Comando | Qué hace |
-|---|---|
-| `npm start` | Inicia el servidor en `http://localhost:3000` |
-| `npm run dev` | Igual, pero se reinicia solo al guardar un archivo |
-| `npm run db:reset` | Borra la base y la recrea con los datos demo |
-
-En el primer arranque se crean solas las tablas y los datos de ejemplo: 2 usuarios, 7 categorías y 4 semanas de gastos.
-Opcional: copiar `.env.example` como `.env` y definir `JWT_SECRET`.
-
 ### Cuentas demo
 
 En la pantalla de login también hay botones de acceso directo.
@@ -36,26 +27,6 @@ En la pantalla de login también hay botones de acceso directo.
 |---|---|---|
 | Usuario | `demo@ahorri.app` | `Demo1234!` |
 | Administrador | `admin@ahorri.app` | `Admin1234!` |
-
----
-
-## Requisitos de la cátedra y dónde están
-
-| Requisito | Implementación |
-|---|---|
-| **Conexión a base de datos** | PostgreSQL. En local usa [PGlite](https://pglite.dev), un Postgres embebido que guarda en `./data`; en producción, un Postgres real con `DATABASE_URL`. Ver [`src/db.js`](src/db.js). |
-| **CRUD completo** | Gastos ([`src/routes/gastos.js`](src/routes/gastos.js)), usuarios y categorías ([`src/routes/admin.js`](src/routes/admin.js)). |
-| **2 roles validados desde el login** | `usuario` y `admin`. El rol se valida **en el servidor en cada request** con [`requiereRol()`](src/auth.js) y [`protegerPagina()`](src/auth.js). |
-| **Base relacional** | 4 tablas en 3FN con claves foráneas, `CHECK`, `UNIQUE` e índice. Ver [`src/schema.js`](src/schema.js) y el DER más abajo. |
-| **Node + npm + Express (GET/POST)** | [`server.js`](server.js) y la API REST con GET, POST, PUT y DELETE. |
-| **Posicionamiento CSS** | `position: sticky` (barra superior), `absolute` (onda del header, íconos), `fixed` (avisos, botón flotante), `relative`. |
-| **Flexbox y Grid** | Grid para el layout, los KPIs, los gráficos y los filtros. Flexbox para las barras por día, los botones y las tarjetas. Ver [`public/css/styles.css`](public/css/styles.css). |
-| **Responsive (media queries)** | `@media (max-width: 1024px)` y `@media (max-width: 720px)`: todo pasa a una columna y las tablas se convierten en tarjetas. |
-| **JS: variables, tipos, operadores, control** | [`public/js/`](public/js/): `const`/`let`, `if`/`switch`/`for`, operadores `===`, `&&`, `??`, `?.`. |
-| **DOM y eventos** | `querySelector`, `createElement`, `textContent`, `classList`. Eventos `click`, `input` (búsqueda en vivo), `submit`, `change` y `keydown` (atajos y pestañas). |
-| **UX/UI: Nielsen** | Ver la sección [Heurísticas de Nielsen](#heurísticas-de-nielsen). |
-| **Accesibilidad WCAG** | `<label>` en todos los campos, foco visible, `aria-live` en los avisos y una estructura `h1 > h2`. Contraste AA verificado: texto ≥ 4.5:1 y bordes de controles ≥ 3:1. 0 violaciones en [axe-core](https://github.com/dequelabs/axe-core). |
-| **Git** | Commits por funcionalidad. |
 
 ---
 
@@ -199,19 +170,6 @@ score = clamp(round(100 × (1.5 − ratio)), 0, 100)
   - Barras por día con Flexbox, con la línea de límite diario.
   - Dona por categoría con `conic-gradient`.
 
-### Heurísticas de Nielsen
-
-| Heurística | Dónde |
-|---|---|
-| Visibilidad del estado del sistema | Avisos después de cada acción, score y barra de presupuesto, botones deshabilitados mientras se guarda |
-| Relación con el mundo real | Montos en pesos argentinos, días en español, semana de lunes a domingo |
-| Control y libertad del usuario | Cancelar y cerrar ventanas con **Esc**, ✕ o un clic afuera; botones "Limpiar" filtros y "Hoy" |
-| Consistencia y estándares | La misma ventana para crear y editar; los mismos íconos ✏️ 🗑️ en todas las tablas |
-| Prevención de errores | Confirmación antes de borrar, fechas futuras bloqueadas, botones peligrosos deshabilitados para el propio admin |
-| Reconocer antes que recordar | Categorías como chips con emoji, íconos sugeridos, vista previa de la categoría |
-| Flexibilidad y eficiencia | Atajo **N** para un gasto nuevo, búsqueda en vivo, navegación entre semanas |
-| Diseño minimalista | Un dato principal grande (el total de la semana) y el resto en tarjetas |
-| Ayudar a reconocer y corregir errores | Mensajes claros junto al campo con problema ("Ya existe un usuario con ese email.") |
 
 ---
 
@@ -238,15 +196,3 @@ score = clamp(round(100 × (1.5 − ratio)), 0, 100)
 │   └── js/                # common, login, app, admin
 └── docs/capturas/
 ```
-
----
-
-## Desplegar en Vercel
-
-1. Crear una base Postgres gratis en **Neon** o **Supabase** y copiar la connection string.
-2. Importar el repositorio en Vercel.
-3. En **Settings → Environment Variables**, cargar `DATABASE_URL` y `JWT_SECRET`.
-4. Hacer el deploy. En el primer request se crean las tablas y los datos demo.
-
-`api/index.js` exporta la app de Express y `vercel.json` redirige todas las rutas a esa función.
-Nota: en Vercel el límite de intentos de login es por instancia, porque se guarda en memoria.
