@@ -1,0 +1,14 @@
+Programación Web (GPI-402) - INCADE
+Proyecto final: Ahorri Web 1.0
+Alumno: Ezequiel Báez
+
+Repositorio de GitHub:
+https://github.com/Eze-Thinker2210/ahorri-web
+
+Cómo correrlo (Node.js 20 o superior):
+  npm install
+  npm start      ->  http://localhost:3000
+
+Cuentas demo:
+  Usuario: demo@ahorri.app  /  Demo1234!
+  Admin:   admin@ahorri.app /  Admin1234!
