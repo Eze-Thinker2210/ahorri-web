@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ahorri: registrá tus gastos hormiga y mirá cuánto suman en la semana.">
+  <meta name="theme-color" content="#6719d1">
+  <title>Ahorri · Ingresar</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#panel-acceso">Saltar al formulario</a>
+
+  <div class="pagina-login">
+    <!-- Panel de marca -->
+    <section class="login-hero" aria-labelledby="hero-titulo">
+      <a class="marca" href="/" aria-label="Ahorri, inicio">
+        <img src="/img/marca-blanco.png" alt="" width="36" height="32">
+        ahorri
+      </a>
+
+      <div>
+        <h1 id="hero-titulo">Los gastos hormiga también suman.</h1>
+        <p>Un café, un delivery, la SUBE… Registralos en segundos y mirá cuánto se te va cada semana.</p>
+        <ul class="lista-features">
+          <li><span aria-hidden="true">📊</span> Reporte semanal de lunes a domingo</li>
+          <li><span aria-hidden="true">🎯</span> Score de ahorro de 0 a 100 según tu presupuesto</li>
+          <li><span aria-hidden="true">💵</span> Tu gasto convertido a dólar oficial</li>
+        </ul>
+      </div>
+
+      <small>Proyecto final · Programación Web · INCADE 2026</small>
+    </section>
+
+    <!-- Panel de acceso -->
+    <main class="login-panel" id="panel-acceso">
+      <div class="tarjeta-login">
+        <h2 id="titulo-acceso">Te damos la bienvenida</h2>
+        <p class="sub" id="sub-acceso">Ingresá para ver tu semana.</p>
+
+        <div class="tabs" role="tablist" aria-label="Acceso">
+          <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Ingresar</button>
+          <button class="tab" role="tab" id="tab-registro" aria-selected="false" aria-controls="panel-registro" tabindex="-1">Crear cuenta</button>
+        </div>
+
+        <!-- Login -->
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form id="form-login" class="form-apilado" novalidate>
+          <div class="campo">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="vos@ejemplo.com">
+          </div>
+          <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="error-form" id="login-error" role="alert" hidden></p>
+          <button class="btn btn-primario btn-bloque" type="submit">Ingresar</button>
+        </form>
+        </div>
+
+        <!-- Registro -->
+        <div id="panel-registro" role="tabpanel" aria-labelledby="tab-registro" hidden>
+        <form id="form-registro" class="form-apilado" novalidate>
+          <div class="campo">
+            <label for="reg-nombre">Nombre</label>
+            <input id="reg-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80">
+          </div>
+          <div class="campo">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required placeholder="vos@ejemplo.com">
+          </div>
+          <div class="campo">
+            <label for="reg-password">Contraseña</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="reg-password-ayuda">
+            <span class="ayuda" id="reg-password-ayuda">Mínimo 8 caracteres.</span>
+          </div>
+          <div class="campo">
+            <label for="reg-confirmar">Repetir contraseña</label>
+            <input id="reg-confirmar" name="confirmar" type="password" autocomplete="new-password" required>
+          </div>
+          <p class="error-form" id="registro-error" role="alert" hidden></p>
+          <button class="btn btn-primario btn-bloque" type="submit">Crear cuenta</button>
+        </form>
+        </div>
+
+        <!-- Accesos demo (para la defensa) -->
+        <div class="separador">o probá con una cuenta demo</div>
+        <div class="demo-botones">
+          <button class="btn btn-secundario" type="button" data-demo="usuario">
+            👤 Usuario demo
+            <small>demo@ahorri.app</small>
+          </button>
+          <button class="btn btn-secundario" type="button" data-demo="admin">
+            🛡️ Administrador
+            <small>admin@ahorri.app</small>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
