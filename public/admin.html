@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6719d1">
+  <title>Ahorri · Administración</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="marca" href="/admin">
+        <img src="/img/marca-blanco.png" alt="" width="32" height="28">
+        ahorri <span class="chip-rol">Admin</span>
+      </a>
+      <div class="usuario-menu">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span class="nombre"><span id="nombre-usuario">…</span><small>Administrador</small></span>
+        <button class="btn btn-fantasma" id="btn-salir" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="titulo-admin">
+    <div class="hero-inner">
+      <div>
+        <p class="saludo" id="saludo">Hola 👋</p>
+        <h1 id="titulo-admin">Panel de administración</h1>
+        <p class="monto-grande cargando" id="hero-semana">$ 0</p>
+        <p class="equivalente" id="hero-detalle">&nbsp;</p>
+      </div>
+    </div>
+    <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#f6f3fc" d="M0,52 C240,96 420,6 720,34 C1000,60 1180,96 1440,40 L1440,90 L0,90 Z"></path>
+    </svg>
+  </section>
+
+  <main class="contenido" id="contenido">
+    <!-- KPIs globales -->
+    <section class="kpis" aria-label="Estadísticas globales">
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">👥</span>
+        <div>
+          <h2>Usuarios</h2>
+          <p class="valor cargando" id="kpi-usuarios">0</p>
+          <p class="detalle" id="kpi-activos">&nbsp;</p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">🧾</span>
+        <div>
+          <h2>Gastos registrados</h2>
+          <p class="valor cargando" id="kpi-gastos">0</p>
+          <p class="detalle">Entre todos los usuarios</p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">💰</span>
+        <div>
+          <h2>Monto total</h2>
+          <p class="valor cargando" id="kpi-monto">$ 0</p>
+          <p class="detalle">Histórico</p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">🏷️</span>
+        <div>
+          <h2>Categorías</h2>
+          <p class="valor cargando" id="kpi-categorias">0</p>
+          <p class="detalle" id="kpi-top">&nbsp;</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Gasto por categoría -->
+    <section class="tarjeta" aria-labelledby="titulo-por-categoria">
+      <div class="tarjeta-cabecera">
+        <h2 id="titulo-por-categoria">Gasto por categoría</h2>
+        <p class="meta-info">Histórico, todos los usuarios</p>
+      </div>
+      <ul class="barras-h" id="barras-categorias"></ul>
+    </section>
+
+    <!-- Gestión: pestañas Usuarios / Categorías -->
+    <section class="tarjeta" aria-label="Gestión">
+      <div class="tarjeta-cabecera cabecera-gestion">
+        <div class="tabs tabs-gestion" role="tablist" aria-label="Qué gestionar">
+          <button class="tab" role="tab" id="tab-usuarios" aria-selected="true" aria-controls="panel-usuarios">👥 Usuarios</button>
+          <button class="tab" role="tab" id="tab-categorias" aria-selected="false" aria-controls="panel-categorias" tabindex="-1">🏷️ Categorías</button>
+        </div>
+      </div>
+
+      <!-- Usuarios -->
+      <div id="panel-usuarios" role="tabpanel" aria-labelledby="tab-usuarios">
+        <div class="barra-herramientas">
+          <div class="campo buscador">
+            <label for="buscar-usuario" class="sr-only">Buscar usuario</label>
+            <input id="buscar-usuario" type="search" placeholder="Buscar por nombre o email…" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="filtro-rol" class="sr-only">Filtrar por rol</label>
+            <select id="filtro-rol">
+              <option value="">Todos los roles</option>
+              <option value="usuario">Usuarios</option>
+              <option value="admin">Administradores</option>
+            </select>
+          </div>
+          <button class="btn btn-primario" type="button" id="btn-nuevo-usuario">+ Nuevo usuario</button>
+        </div>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla-admin" id="tabla-usuarios">
+            <caption class="sr-only">Usuarios registrados</caption>
+            <thead>
+              <tr>
+                <th scope="col">Usuario</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="num">Presupuesto</th>
+                <th scope="col" class="num">Gastos</th>
+                <th scope="col">Alta</th>
+                <th scope="col" class="acciones"><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-usuarios"></tbody>
+          </table>
+        </div>
+        <p class="vacio" id="usuarios-vacio" hidden>No hay usuarios que coincidan.</p>
+      </div>
+
+      <!-- Categorías -->
+      <div id="panel-categorias" role="tabpanel" aria-labelledby="tab-categorias" hidden>
+        <div class="barra-herramientas">
+          <p class="meta-info">Las categorías las ven todos los usuarios al cargar un gasto. No se puede borrar una categoría que tiene gastos.</p>
+          <button class="btn btn-primario" type="button" id="btn-nueva-categoria">+ Nueva categoría</button>
+        </div>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla-admin" id="tabla-categorias">
+            <caption class="sr-only">Categorías de gastos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Categoría</th>
+                <th scope="col">Color</th>
+                <th scope="col" class="num">Gastos asociados</th>
+                <th scope="col" class="acciones"><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-categorias"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">Ahorri Web 1.0 · Panel de administración</footer>
+
+  <!-- Modal usuario (alta / edición) -->
+  <dialog id="modal-usuario" aria-labelledby="modal-usuario-titulo">
+    <form class="modal-form" id="form-usuario" novalidate>
+      <div class="modal-cabecera">
+        <h2 id="modal-usuario-titulo">Nuevo usuario</h2>
+        <button class="icono-btn" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div class="campo">
+        <label for="usuario-nombre">Nombre</label>
+        <input id="usuario-nombre" name="nombre" type="text" required minlength="2" maxlength="80" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="usuario-email">Email</label>
+        <input id="usuario-email" name="email" type="email" required maxlength="120" autocomplete="off">
+      </div>
+      <div class="fila-2">
+        <div class="campo">
+          <label for="usuario-rol">Rol</label>
+          <select id="usuario-rol" name="rol">
+            <option value="usuario">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="usuario-presupuesto">Presupuesto semanal</label>
+          <div class="input-prefijo">
+            <span aria-hidden="true">$</span>
+            <input id="usuario-presupuesto" name="presupuesto_semanal" type="number" min="1" step="100" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="usuario-password" id="usuario-password-label">Contraseña</label>
+        <input id="usuario-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="usuario-password-ayuda">
+        <span class="ayuda" id="usuario-password-ayuda">Mínimo 8 caracteres.</span>
+      </div>
+      <label class="interruptor">
+        <input type="checkbox" id="usuario-activo" name="activo" checked>
+        <span class="interruptor-pista" aria-hidden="true"></span>
+        Cuenta activa <span class="ayuda">(si está desactivada no puede iniciar sesión)</span>
+      </label>
+      <p class="error-form" id="usuario-error" role="alert" hidden></p>
+      <div class="modal-acciones">
+        <button class="btn btn-secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" id="usuario-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal categoría (alta / edición) -->
+  <dialog id="modal-categoria" aria-labelledby="modal-categoria-titulo">
+    <form class="modal-form" id="form-categoria" novalidate>
+      <div class="modal-cabecera">
+        <h2 id="modal-categoria-titulo">Nueva categoría</h2>
+        <button class="icono-btn" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="vista-previa" aria-live="polite">
+        <span class="meta-info">Vista previa:</span>
+        <span class="chip-cat" id="categoria-preview"><span class="emoji" aria-hidden="true">💸</span><span>Nombre</span></span>
+      </div>
+
+      <div class="campo">
+        <label for="categoria-nombre">Nombre</label>
+        <input id="categoria-nombre" name="nombre" type="text" required minlength="2" maxlength="40" autocomplete="off" placeholder="Ej: Gimnasio">
+      </div>
+      <div class="fila-2">
+        <div class="campo">
+          <label for="categoria-icono">Ícono (emoji)</label>
+          <input id="categoria-icono" name="icono" type="text" required maxlength="16" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="categoria-color">Color</label>
+          <input id="categoria-color" name="color" type="color" value="#6719d1" class="input-color">
+        </div>
+      </div>
+      <div class="sugerencias" role="group" aria-label="Íconos sugeridos" id="sugerencias-icono"></div>
+
+      <p class="error-form" id="categoria-error" role="alert" hidden></p>
+      <div class="modal-acciones">
+        <button class="btn btn-secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" id="categoria-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" role="status"></div>
+</body>
+</html>
