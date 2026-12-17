@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6719d1">
+  <title>Ahorri · Mi semana</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Barra superior (sticky) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="marca" href="/app" aria-label="Ahorri, inicio">
+        <img src="/img/marca-blanco.png" alt="" width="32" height="28">
+        ahorri
+      </a>
+      <div class="usuario-menu">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span class="nombre"><span id="nombre-usuario">…</span><small>Usuario</small></span>
+        <button class="btn btn-fantasma" id="btn-salir" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Header morado con onda -->
+  <section class="hero" aria-labelledby="titulo-semana">
+    <div class="hero-inner">
+      <div>
+        <p class="saludo" id="saludo">Hola 👋</p>
+        <h1 id="titulo-semana">Gastaste esta semana</h1>
+        <p class="monto-grande cargando" id="hero-total">$ 0</p>
+        <p class="equivalente" id="hero-usd">&nbsp;</p>
+      </div>
+      <nav class="semana-nav" aria-label="Cambiar de semana">
+        <button class="icono-btn" id="semana-anterior" type="button" aria-label="Semana anterior">‹</button>
+        <span class="rango" id="semana-rango" aria-live="polite">…</span>
+        <button class="icono-btn" id="semana-siguiente" type="button" aria-label="Semana siguiente">›</button>
+        <button class="btn btn-fantasma" id="semana-hoy" type="button" hidden>Hoy</button>
+      </nav>
+    </div>
+    <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#f6f3fc" d="M0,52 C240,96 420,6 720,34 C1000,60 1180,96 1440,40 L1440,90 L0,90 Z"></path>
+    </svg>
+  </section>
+
+  <main class="contenido" id="contenido">
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Resumen de la semana">
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">🐜</span>
+        <div>
+          <h2>Total semanal</h2>
+          <p class="valor cargando" id="kpi-total">$ 0</p>
+          <p class="detalle" id="kpi-cantidad">&nbsp;</p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">🎯</span>
+        <div style="flex:1;min-width:0">
+          <h2>Presupuesto</h2>
+          <p class="valor cargando" id="kpi-presupuesto">$ 0</p>
+          <div class="progreso" id="kpi-progreso" role="progressbar" aria-label="Presupuesto usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          <p class="detalle"><span id="kpi-usado">&nbsp;</span> · <button type="button" id="btn-presupuesto">Editar</button></p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">💵</span>
+        <div>
+          <h2>En dólares</h2>
+          <p class="valor cargando" id="kpi-usd">US$ 0</p>
+          <p class="detalle" id="kpi-cotizacion">&nbsp;</p>
+        </div>
+      </article>
+      <article class="tarjeta kpi">
+        <span class="kpi-icono" aria-hidden="true">📈</span>
+        <div>
+          <h2>Vs. semana anterior</h2>
+          <p class="valor cargando" id="kpi-variacion">0 %</p>
+          <p class="detalle" id="kpi-anterior">&nbsp;</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Gráficos -->
+    <section class="graficos" aria-label="Gráficos de la semana">
+      <article class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <h2>Score de ahorro</h2>
+        </div>
+        <div class="score-cuerpo">
+          <div class="anillo" id="anillo" role="img" aria-label="Score de ahorro">
+            <div class="anillo-texto"><strong id="score-valor">–</strong><span>de 100</span></div>
+          </div>
+          <span class="badge" id="score-nivel">…</span>
+          <p class="score-mensaje" id="score-mensaje"></p>
+        </div>
+      </article>
+
+      <article class="tarjeta tarjeta-barras">
+        <div class="tarjeta-cabecera">
+          <h2>Gasto por día</h2>
+          <p class="meta-info"><span class="muestra-limite" aria-hidden="true"></span> <span id="barras-limite">Límite diario</span></p>
+        </div>
+        <ul class="barras" id="barras" aria-label="Gasto de cada día de la semana"></ul>
+        <div class="barras-dias" id="barras-dias" aria-hidden="true"></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <h2>Por categoría</h2>
+        </div>
+        <div class="dona-cuerpo" id="dona-cuerpo">
+          <div class="dona" id="dona" role="img" aria-label="Distribución por categoría">
+            <div class="dona-centro"><strong id="dona-cantidad">0</strong><span>categorías</span></div>
+          </div>
+          <ul class="leyenda" id="leyenda"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tabla de gastos -->
+    <section class="tarjeta" aria-labelledby="titulo-gastos">
+      <div class="tarjeta-cabecera">
+        <h2 id="titulo-gastos">Mis gastos</h2>
+        <button class="btn btn-primario btn-nuevo" type="button" id="btn-nuevo">+ Nuevo gasto</button>
+      </div>
+
+      <form class="filtros" id="filtros" role="search" aria-label="Filtrar gastos">
+        <div class="campo buscador">
+          <label for="filtro-q">Buscar</label>
+          <input id="filtro-q" name="q" type="search" placeholder="Café, SUBE, delivery…" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-desde">Desde</label>
+          <input id="filtro-desde" name="desde" type="date">
+        </div>
+        <div class="campo">
+          <label for="filtro-hasta">Hasta</label>
+          <input id="filtro-hasta" name="hasta" type="date">
+        </div>
+        <div class="acciones-filtro">
+          <button class="btn btn-secundario" type="reset">Limpiar</button>
+        </div>
+      </form>
+
+      <p class="resumen-filtro" id="resumen-filtro" aria-live="polite"></p>
+
+      <div class="tabla-envoltura">
+        <table class="tabla" id="tabla-gastos">
+          <caption class="sr-only">Listado de gastos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Descripción</th>
+              <th scope="col" class="num">Monto</th>
+              <th scope="col" class="acciones"><span class="sr-only">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-gastos"></tbody>
+        </table>
+      </div>
+      <div class="ver-mas" id="ver-mas" hidden>
+        <button class="btn btn-secundario" type="button" id="btn-ver-mas">Ver más</button>
+      </div>
+      <p class="vacio" id="gastos-vacio" hidden><strong aria-hidden="true">🐜</strong>No hay gastos que coincidan.</p>
+    </section>
+  </main>
+
+  <footer class="pie">Ahorri Web 1.0 · Cotización: dolarapi.com</footer>
+
+  <!-- Botón flotante en mobile -->
+  <button class="btn btn-primario fab" type="button" id="fab-nuevo">+ Nuevo gasto</button>
+
+  <!-- Modal alta / edición de gasto (el mismo para ambas: consistencia) -->
+  <dialog id="modal-gasto" aria-labelledby="modal-gasto-titulo">
+    <form class="modal-form" id="form-gasto" novalidate>
+      <div class="modal-cabecera">
+        <h2 id="modal-gasto-titulo">Nuevo gasto</h2>
+        <button class="icono-btn" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="campo">
+        <label for="gasto-monto">Monto</label>
+        <div class="input-prefijo">
+          <span aria-hidden="true">$</span>
+          <input id="gasto-monto" name="monto" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0">
+        </div>
+      </div>
+
+      <fieldset class="chips-categorias" id="gasto-categorias">
+        <legend>Categoría</legend>
+      </fieldset>
+
+      <div class="fila-2">
+        <div class="campo">
+          <label for="gasto-descripcion">Descripción <span class="ayuda">(opcional)</span></label>
+          <input id="gasto-descripcion" name="descripcion" type="text" maxlength="120" placeholder="Ej: café con leche">
+        </div>
+        <div class="campo">
+          <label for="gasto-fecha">Fecha</label>
+          <input id="gasto-fecha" name="fecha" type="date" required>
+        </div>
+      </div>
+
+      <p class="error-form" id="gasto-error" role="alert" hidden></p>
+
+      <div class="modal-acciones">
+        <button class="btn btn-secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" id="gasto-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal presupuesto -->
+  <dialog id="modal-presupuesto" aria-labelledby="modal-presupuesto-titulo">
+    <form class="modal-form" id="form-presupuesto" novalidate>
+      <div class="modal-cabecera">
+        <h2 id="modal-presupuesto-titulo">Presupuesto semanal</h2>
+        <button class="icono-btn" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div class="campo">
+        <label for="presupuesto-monto">¿Cuánto querés gastar como máximo por semana en gastos hormiga?</label>
+        <div class="input-prefijo">
+          <span aria-hidden="true">$</span>
+          <input id="presupuesto-monto" type="number" inputmode="decimal" min="1" step="100" required>
+        </div>
+        <span class="ayuda">El score se calcula con este valor: usar la mitad o menos = 100 puntos.</span>
+      </div>
+      <p class="error-form" id="presupuesto-error" role="alert" hidden></p>
+      <div class="modal-acciones">
+        <button class="btn btn-secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" role="status"></div>
+</body>
+</html>
