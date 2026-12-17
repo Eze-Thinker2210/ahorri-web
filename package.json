@@ -1,0 +1,25 @@
+{
+  "name": "ahorri-web",
+  "version": "1.0.0",
+  "description": "Ahorri Web: registro de gastos hormiga con reporte semanal, score de ahorro y roles (usuario / admin).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:reset": "node src/reset.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Ezequiel Báez",
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "bcryptjs": "^3.0.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.0"
+  }
+}

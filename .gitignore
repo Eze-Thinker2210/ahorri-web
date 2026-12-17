@@ -1,0 +1,11 @@
+node_modules/
+data/
+.env
+.vercel
+*.log
+
+# Material de trabajo local (no forma parte de la entrega):
+# referencias de terceros, contexto de la app mobile y apuntes del campus
+mockups/
+alimentadorWeb.md
+AHORRI_WEB_CONTEXTO.md
